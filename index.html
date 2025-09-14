@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura | Pioneering Digital Experiences</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* --- CORE DESIGN SYSTEM (DAY THEME) --- */
+        :root {
+            --color-background: #F4F1EA;
+            --color-text: #2C2B2A;
+            --color-primary: #78716C;
+            --color-accent: #C0A062;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Manrope', sans-serif;
+        }
+
+        /* --- GLOBAL STYLES & RESETS --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { background-color: var(--color-background); }
+        body {
+            background-color: var(--color-background);
+            color: var(--color-text);
+            font-family: var(--font-sans);
+            font-weight: 300;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+        /* Hide content until preloader is done */
+        body.is-loading > *:not(.preloader) {
+            opacity: 0;
+        }
+        .container { max-width: 1440px; margin: 0 auto; padding: 0 40px; }
+        h1, h2, h3 { font-family: var(--font-serif); font-weight: 700; }
+        a { color: inherit; text-decoration: none; }
+
+        /* --- PRELOADER --- */
+        .preloader {
+            position: fixed; inset: 0;
+            background-color: var(--color-background);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .preloader-text {
+            font-family: var(--font-serif);
+            font-size: 32px;
+            font-weight: 700;
+        }
+        
+        /* --- CUSTOM CURSOR --- */
+        .cursor {
+            position: fixed; width: 32px; height: 32px;
+            border: 1px solid var(--color-text); border-radius: 50%;
+            left: 0; top: 0; pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+            z-index: 9999;
+        }
+        .cursor.grow {
+            width: 64px; height: 64px;
+            background-color: rgba(192, 160, 98, 0.2);
+            border-color: var(--color-accent);
+        }
+        @media (max-width: 768px) { .cursor { display: none; } }
+
+        /* --- HEADER --- */
+        .main-header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background-color: rgba(244, 241, 234, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .navbar { display: flex; justify-content: space-between; align-items: center; height: 100px; }
+        .logo { font-size: 28px; font-weight: 700; font-family: var(--font-serif); }
+        .nav-links a { margin-left: 40px; font-weight: 400; position: relative; padding: 4px; }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 0; height: 1px; background-color: var(--color-text);
+            transition: width 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .mobile-menu-button { display: none; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh; min-height: 700px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center;
+        }
+        .hero-title {
+            font-size: clamp(2.5rem, 9vw, 8rem);
+            line-height: 1.1; font-style: italic;
+        }
+        .hero-title .line { display: block; overflow: hidden; }
+        .hero-title .line-inner { display: block; }
+        .hero-title .highlight-word { position: relative; display: inline-block; }
+        #brush-stroke {
+            position: absolute; bottom: 0; left: -5%; right: -5%;
+            height: 60%; width: 110%; z-index: -1;
+            fill: var(--color-accent);
+            transform: scaleX(0); transform-origin: center;
+        }
+        .hero-subtext {
+            max-width: 450px; margin-top: 40px; font-size: 16px;
+            line-height: 1.6; color: var(--color-primary);
+        }
+        
+        /* --- TESTIMONIAL MARQUEE --- */
+        .testimonial-section {
+            padding: 100px 0;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        .testimonial-slider {
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+        }
+        .testimonial-track {
+            display: flex; gap: 40px;
+            animation: scroll 80s linear infinite reverse;
+        }
+        .testimonial-slider:hover .testimonial-track { animation-play-state: paused; }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .testimonial-card { flex-shrink: 0; width: 450px; padding: 20px; }
+        .testimonial-quote {
+            font-family: var(--font-serif); font-size: 24px;
+            font-style: italic; line-height: 1.4; margin-bottom: 24px;
+        }
+        .testimonial-author { display: flex; align-items: center; gap: 16px; }
+        .testimonial-author img {
+            height: 48px; width: 48px; border-radius: 50%;
+            object-fit: cover; filter: grayscale(1); opacity: 0.8;
+        }
+        .author-details p { margin: 0; line-height: 1.3; }
+        .author-name { font-weight: 500; }
+        .author-title { font-size: 14px; color: var(--color-primary); }
+
+        /* --- VERTICAL SCROLL PORTFOLIO --- */
+        #portfolio { padding: 150px 0; }
+        .portfolio-container { display: grid; grid-template-columns: 1fr 1.5fr; gap: 100px; }
+        .portfolio-header { position: sticky; top: 150px; height: calc(100vh - 150px); }
+        .portfolio-header h2 { font-size: clamp(3rem, 7vw, 6rem); line-height: 1.1; }
+        .portfolio-gallery { padding-top: 10vh; padding-bottom: 10vh; display: flex; flex-direction: column; gap: 10vh; }
+        .project-card {
+            aspect-ratio: 4/3; border-radius: 12px; overflow: hidden;
+            position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        .project-card-image-wrapper {
+            width: 100%; height: 100%; overflow: hidden;
+        }
+        .project-card img {
+            width: 100%; height: 115%; /* Slightly larger for parallax */
+            object-fit: cover;
+        }
+        .project-card-overlay {
+            position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent 50%);
+            display: flex; align-items: flex-end; padding: 40px; color: #fff;
+        }
+        .project-card-content h3 { font-size: 28px; margin-bottom: 8px; }
+        .project-tags span {
+            background-color: rgba(255,255,255,0.2); font-size: 12px;
+            padding: 4px 10px; border-radius: 99px; margin-right: 8px;
+            font-family: var(--font-sans); font-weight: 400;
+        }
+
+        /* --- HOW IT WORKS (STORY SECTION) --- */
+        .story-section { padding: 150px 0; }
+        .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center; }
+        .story-sticky-title { position: sticky; top: 150px; height: calc(100vh - 150px); }
+        .story-sticky-title h2 { font-size: clamp(3rem, 7vw, 6rem); line-height: 1.1; }
+        .story-steps { display: flex; flex-direction: column; gap: 20vh; padding-top: 10vh; }
+        .story-step { border-left: 2px solid var(--color-accent); padding-left: 40px; }
+        .story-step h3 { font-size: 28px; margin-bottom: 16px; display: flex; align-items: center; gap: 16px; }
+        .story-step h3 span { font-family: var(--font-sans); font-style: normal; font-size: 16px; color: var(--color-accent); }
+        .story-step p { color: var(--color-primary); line-height: 1.7; max-width: 450px; }
+        
+        /* --- CTA SECTION --- */
+        .cta-section { padding: 150px 0; text-align: center; }
+        .cta-section h2 { font-size: clamp(2.5rem, 6vw, 5rem); max-width: 800px; margin: 0 auto 40px; }
+        .cta-button {
+            display: inline-block; font-size: 20px; font-weight: 500;
+            background-color: var(--color-text); color: var(--color-background);
+            padding: 24px 48px; border-radius: 99px; border: none; cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .cta-button:hover { transform: scale(1.05); }
+
+        /* --- FOOTER --- */
+        .main-footer { padding: 60px 0; border-top: 1px solid rgba(0,0,0,0.1); text-align: center; color: var(--color-primary); }
+
+        /* --- RESPONSIVE ADJUSTMENTS --- */
+        @media (max-width: 900px) {
+            .container { padding: 0 20px; }
+            .nav-links { display: none; }
+            .mobile-menu-button { display: block; z-index: 1001; color: var(--color-text); background: none; border: none; }
+            .portfolio-container, .story-grid { grid-template-columns: 1fr; }
+            .portfolio-header, .story-sticky-title { position: static; height: auto; margin-bottom: 80px; text-align: center; }
+            .portfolio-gallery, .story-steps { padding: 0; }
+        }
+    </style>
+</head>
+<body class="is-loading">
+    
+    <div class="preloader">
+        <div class="preloader-text">Aura.</div>
+    </div>
+
+    <div class="cursor"></div>
+
+    <header class="main-header">
+        <div class="container navbar">
+            <a href="#" class="logo cursor-grow">Aura</a>
+            <nav class="nav-links">
+                <a href="#portfolio" class="cursor-grow">Work</a>
+                <a href="#story" class="cursor-grow">Process</a>
+                <a href="#contact" class="cursor-grow">Contact</a>
+            </nav>
+            <button class="mobile-menu-button cursor-grow">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </header>
+    
+    <main>
+
+        <section class="hero">
+            <div class="container">
+                <h1 class="hero-title">
+                    <span class="line"><span class="line-inner">Websites</span></span>
+                    <span class="line"><span class="line-inner">That Define</span></span>
+                    <span class="line"><span class="line-inner highlight-word">
+                        Industries.
+                        <svg id="brush-stroke" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 90" preserveAspectRatio="none"><path d="M479,75.2c-90.9-25.2-181.3-32.5-272.2-22.1C116.3,63.5,25.8,78,1,89V1c91.2,25.2,181.6,32.5,272.5,22.1 C363.9,12.7,454.4-1.8,479,1V75.2z"></path></svg>
+                    </span></span>
+                </h1>
+                <p class="hero-subtext">We don't just build websites. We craft digital flagships that establish authority and drive unparalleled growth for pioneers and visionaries.</p>
+            </div>
+        </section>
+
+        <section class="testimonial-section">
+            <div class="testimonial-slider">
+                <div class="testimonial-track">
+                    <div class="testimonial-card">
+                        <p class="testimonial-quote">"Working with Aura wasn't just a project; it was a masterclass in digital craftsmanship. They delivered a site that is, simply put, a work of art that converts."</p>
+                        <div class="testimonial-author"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80" alt="Author"><div class="author-details"><p class="author-name">Sarah Chen</p><p class="author-title">CEO, QuantumLeap</p></div></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-quote">"Their process is as beautiful as their design work. Seamless, insightful, and ruthlessly efficient. They doubled our conversion rate in the first month."</p>
+                        <div class="testimonial-author"><img src="https://images.unsplash.com/photo-1580852300654-0348f0a5462d?auto=format&fit=crop&w=100&q=80" alt="Author"><div class="author-details"><p class="author-name">David Lee</p><p class="author-title">Founder, Nexus</p></div></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-quote">"We came to them with a complex vision, and they returned with a digital flagship that exceeded every expectation. True pioneers in their field."</p>
+                        <div class="testimonial-author"><img src="https://images.unsplash.com/photo-1624298357597-fd92dfbec01d?auto=format&fit=crop&w=100&q=80" alt="Author"><div class="author-details"><p class="author-name">Michael Foster</p><p class="author-title">CMO, Momentum</p></div></div>
+                    </div>
+                    <!-- Duplicate Set -->
+                     <div class="testimonial-card">
+                        <p class="testimonial-quote">"Working with Aura wasn't just a project; it was a masterclass in digital craftsmanship. They delivered a site that is, simply put, a work of art that converts."</p>
+                        <div class="testimonial-author"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80" alt="Author"><div class="author-details"><p class="author-name">Sarah Chen</p><p class="author-title">CEO, QuantumLeap</p></div></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-quote">"Their process is as beautiful as their design work. Seamless, insightful, and ruthlessly efficient. They doubled our conversion rate in the first month."</p>
+                        <div class="testimonial-author"><img src="https://images.unsplash.com/photo-1580852300654-0348f0a5462d?auto=format&fit=crop&w=100&q=80" alt="Author"><div class="author-details"><p class="author-name">David Lee</p><p class="author-title">Founder, Nexus</p></div></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <p class="testimonial-quote">"We came to them with a complex vision, and they returned with a digital flagship that exceeded every expectation. True pioneers in their field."</p>
+                        <div class="testimonial-author"><img src="https://images.unsplash.com/photo-1624298357597-fd92dfbec01d?auto=format&fit=crop&w=100&q=80" alt="Author"><div class="author-details"><p class="author-name">Michael Foster</p><p class="author-title">CMO, Momentum</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio">
+            <div class="container portfolio-container">
+                <div class="portfolio-header"><h2>Case Studies</h2></div>
+                <div class="portfolio-gallery">
+                     <div class="project-card cursor-grow">
+                        <div class="project-card-image-wrapper"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80" alt="Project 1"></div>
+                        <div class="project-card-overlay"><div class="project-card-content"><h3>Project Quantum</h3><div class="project-tags"><span>React</span><span>Node.js</span></div></div></div>
+                    </div>
+                     <div class="project-card cursor-grow">
+                        <div class="project-card-image-wrapper"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" alt="Project 2"></div>
+                        <div class="project-card-overlay"><div class="project-card-content"><h3>Nexus Dashboard</h3><div class="project-tags"><span>Vue.js</span><span>Firebase</span></div></div></div>
+                    </div>
+                    <div class="project-card cursor-grow">
+                       <div class="project-card-image-wrapper"><img src="https://images.unsplash.com/photo-1542744095-291d1f67b221?auto=format&fit=crop&w=1200&q=80" alt="Project 3"></div>
+                       <div class="project-card-overlay"><div class="project-card-content"><h3>Momentum Site</h3><div class="project-tags"><span>Next.js</span><span>Sanity</span></div></div></div>
+                   </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="story" class="story-section">
+            <div class="container story-grid">
+                <div class="story-sticky-title"><h2>Our Method</h2></div>
+                <div class="story-steps">
+                    <div class="story-step">
+                        <h3><span>01</span> Deep Immersion</h3>
+                        <p>We don't start with code; we start with your vision. Our initial phase is a deep-dive into your market, your audience, and your 'why'. This strategic foundation is the blueprint for everything that follows.</p>
+                    </div>
+                    <div class="story-step">
+                        <h3><span>02</span> Audacious Design</h3>
+                        <p>Here, we translate strategy into a visual language that is both beautiful and ruthlessly effective. We design digital experiences that are bold, intuitive, and engineered to convert.</p>
+                    </div>
+                    <div class="story-step">
+                        <h3><span>03</span> Elite Execution</h3>
+                        <p>With a pixel-perfect design approved, our developers bring it to life with clean, scalable, and blazing-fast code. We launch, monitor, and provide insights for continuous growth.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact" class="cta-section">
+            <div class="container">
+                <h2>Have a Project That Demands Excellence?</h2>
+                <button class="cta-button cursor-grow"><span>Let's Talk</span></button>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container"><p>&copy; 2024 Aura. We build legends.</p></div>
+    </footer>
+
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            // --- SETUP ---
+            lucide.createIcons();
+            gsap.registerPlugin(ScrollTrigger);
+
+            // --- CURSOR LOGIC ---
+            function initCursor() {
+                const cursor = document.querySelector('.cursor');
+                const growElements = document.querySelectorAll('.cursor-grow');
+                document.addEventListener('mousemove', e => {
+                    gsap.to(cursor, { duration: 0.3, x: e.clientX, y: e.clientY, ease: 'power3.out' });
+                });
+                growElements.forEach(el => {
+                    el.addEventListener('mouseenter', () => cursor.classList.add('grow'));
+                    el.addEventListener('mouseleave', () => cursor.classList.remove('grow'));
+                });
+            }
+
+            // --- HERO ANIMATION ---
+            function initHeroAnimation() {
+                const heroTimeline = gsap.timeline({ delay: 0.2 });
+                heroTimeline.from(".hero-title .line-inner", {
+                    y: "100%", duration: 1.2, stagger: 0.15, ease: "power4.out"
+                })
+                .to("#brush-stroke", {
+                    scaleX: 1, duration: 0.8, ease: "power2.out"
+                }, "-=0.9")
+                .from(".hero-subtext, .main-header", {
+                    opacity: 0, y: 20, duration: 1, ease: "power2.out"
+                }, "-=0.6");
+            }
+            
+            // --- PORTFOLIO PARALLAX & REVEAL ANIMATIONS ---
+            function initPortfolioAnimations() {
+                const projects = gsap.utils.toArray('.project-card');
+                projects.forEach((card) => {
+                    // Reveal animation for the card itself
+                    gsap.from(card, {
+                        scrollTrigger: { trigger: card, start: "top 85%", toggleActions: 'play none none none', once: true },
+                        autoAlpha: 0, y: 80, scale: 0.95, duration: 0.8, ease: 'power3.out'
+                    });
+
+                    // Parallax for the image inside the card
+                    const image = card.querySelector('img');
+                    gsap.fromTo(image, 
+                        { y: '-15%' }, // Start from a slightly higher position
+                        { y: '15%', ease: 'none',
+                            scrollTrigger: {
+                                trigger: card,
+                                scrub: true, // This links the animation to the scrollbar
+                                start: 'top bottom', // Start when the top of the card hits the bottom of the viewport
+                                end: 'bottom top' // End when the bottom of the card hits the top of the viewport
+                            }
+                        }
+                    );
+                });
+            }
+
+            // --- STORY SECTION ANIMATION ---
+            function initStoryAnimations() {
+                const steps = document.querySelectorAll('.story-step');
+                steps.forEach(step => {
+                    gsap.from(step, {
+                        scrollTrigger: { trigger: step, start: "top 80%", toggleActions: "play none none none", once: true },
+                        opacity: 0, y: 50, duration: 1, ease: "power3.out"
+                    });
+                });
+            }
+
+            // --- PRELOADER & INITIALIZATION SEQUENCE ---
+            function init() {
+                initCursor();
+
+                const preloader = document.querySelector('.preloader');
+                const preloaderText = document.querySelector('.preloader-text');
+                
+                const preloaderTimeline = gsap.timeline();
+                preloaderTimeline
+                    .from(preloaderText, { duration: 0.8, y: 30, opacity: 0, ease: 'power2.out' })
+                    .to(preloaderText, { duration: 0.8, y: -30, opacity: 0, ease: 'power2.in' }, "+=0.5")
+                    .to(preloader, { duration: 1, y: "-100%", ease: 'power4.inOut' })
+                    .call(() => {
+                        document.body.classList.remove('is-loading');
+                        // Trigger the main animations after the preloader is gone
+                        initHeroAnimation();
+                        initPortfolioAnimations();
+                        initStoryAnimations();
+                    });
+            }
+
+            // Wait for all assets to load before starting the experience
+            window.addEventListener('load', init);
+        });
+    </script>
+</body>
+</html>
